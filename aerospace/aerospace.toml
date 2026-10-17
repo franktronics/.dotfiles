@@ -120,3 +120,11 @@ shift-down = ['volume set 0', 'mode main']
 [[on-window-detected]]
     if.app-id = 'com.apple.iphonesimulator'
     run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'app.pruftnet.desktop'
+    run = 'layout floating'
+
+[[on-window-detected]]
+    if.app-id = 'app.pruftnet.desktop.nightly'
+    run = 'layout floating'

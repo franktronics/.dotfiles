@@ -121,6 +121,23 @@ Code folds are detected from Tree-sitter syntax. Files open with folds expanded 
 | `za` | Toggle fold under cursor |
 | `zA` | Toggle fold under cursor recursively |
 
+## Markdown Preview
+
+Markdown files open as plain text. The preview is opt-in and renders in the browser, not inside Neovim.
+
+| Key | Action |
+| --- | --- |
+| `<leader>mp` | Open the preview in the browser |
+| `<leader>mt` | Toggle the preview |
+| `<leader>ms` | Stop the preview server |
+
+The same actions are available as `:MarkdownPreview`, `:MarkdownPreviewToggle`, and `:MarkdownPreviewStop`.
+
+The preview is served by a local HTTP server owned by Neovim. The page closes when the buffer is
+hidden; the server keeps running and is reused for later previews, so on quit Neovim either stops it
+immediately or returns the port to the system. A server can also be stopped early with `<leader>ms`
+or `:MarkdownPreviewStop`.
+
 ## LSP Navigation
 
 C and C++ use clangd for language server features. Project-aware diagnostics and
