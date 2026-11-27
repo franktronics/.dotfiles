@@ -34,6 +34,24 @@ A buffer is an open file.
 | `<leader>bd` | Delete current buffer (preserves split layout) |
 | `<leader>bo` | Delete other buffers |
 
+## External Changes
+
+Neovim does not watch files continuously. It checks for external changes when
+it regains focus, when you enter a buffer, or shortly after you stop typing.
+
+| Situation | Behavior |
+| --- | --- |
+| File changed on disk, no unsaved changes | Buffer reloads automatically |
+| File changed on disk, buffer modified | `W12` warning; the buffer is not overwritten |
+| File deleted on disk | Error message; the buffer content is kept |
+
+When a conflict is reported, `:e!` reloads the disk version, while `:w` asks
+for confirmation before overwriting the external changes. Neovim never merges
+files automatically.
+
+A file changed while Neovim is completely idle is detected at the next
+keypress, focus change, or buffer switch.
+
 ## Splits
 
 A split is a visible editor window.
@@ -143,6 +161,11 @@ or `:MarkdownPreviewStop`.
 C and C++ use clangd for language server features. Project-aware diagnostics and
 navigation work best when the project provides a `compile_commands.json` file.
 
+Python uses pyright. The interpreter is resolved from the nearest `.venv` or
+`venv` directory found upward from the project root, so project dependencies
+resolve without manual configuration. Projects without a venv fall back to
+pyright's default interpreter resolution.
+
 | Key | Action |
 | --- | --- |
 | `gd` | Go to definition |
@@ -197,6 +220,11 @@ The floating terminal uses a smart size: 80% of the window on small screens, cap
 
 LazyGit must be installed on the system for these commands to work.
 
+In LazyGit's files panel, select a file and press `e` to hide LazyGit and open
+the working-tree file in the current Neovim session. Press `<leader>gg` to
+return to LazyGit. Deleted files cannot be opened this way. This integration
+only applies to LazyGit launched from Neovim.
+
 ## Save
 
 | Key | Action |
@@ -226,8 +254,10 @@ Copilot suggestions appear inline, not inside the completion menu.
 | `Alt-]` / `Alt-[` | Next / previous inline suggestion |
 | `Ctrl-]` | Dismiss inline suggestion |
 
+Copilot uses the enterprise instance `https://siemens.ghe.com/` (`auth_provider_url` in `lua/plugins/completion.lua`), not `github.com`.
+
 Authenticate once with:
 
 ```vim
-:Copilot auth
+:Copilot auth signin
 ```

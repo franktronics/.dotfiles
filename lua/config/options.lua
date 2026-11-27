@@ -27,6 +27,20 @@ vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
 vim.o.foldlevelstart = 99
 vim.o.foldenable = true
 
+vim.o.autoread = true
+
+-- Reload files changed outside Neovim at safe checkpoints.
+vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'CursorHold', 'CursorHoldI', 'TermClose' }, {
+  group = vim.api.nvim_create_augroup('auto_reload', { clear = true }),
+  callback = function()
+    vim.schedule(function()
+      if vim.fn.getcmdwintype() == '' then
+        vim.cmd('checktime')
+      end
+    end)
+  end,
+})
+
 vim.diagnostic.config {
   update_in_insert = false,
   severity_sort = true,

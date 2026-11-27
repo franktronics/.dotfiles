@@ -1,0 +1,4 @@
+os:
+  edit: 'nvim --headless -l "$LAZYGIT_NVIM_HELPER" {{filename}}'
+  editAtLine: 'nvim --headless -l "$LAZYGIT_NVIM_HELPER" {{filename}}'
+  editInTerminal: false

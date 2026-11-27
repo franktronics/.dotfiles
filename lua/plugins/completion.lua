@@ -30,6 +30,7 @@ return {
     cmd = 'Copilot',
     event = 'InsertEnter',
     opts = {
+      auth_provider_url = 'https://siemens.ghe.com/',
       suggestion = {
         enabled = true,
         auto_trigger = true,

@@ -1,27 +1,5 @@
-local function terminal_width() return math.min(math.floor(vim.o.columns * 0.8), 180) end
-
-local function terminal_height() return math.min(math.floor(vim.o.lines * 0.8), 80) end
-
-local lazygit_terminal
-
 local function toggle_lazygit()
-  local Terminal = require('toggleterm.terminal').Terminal
-
-  if not lazygit_terminal then
-    lazygit_terminal = Terminal:new {
-      cmd = 'lazygit',
-      direction = 'float',
-      hidden = true,
-      env = { TERM = 'xterm-256color' },
-      float_opts = {
-        border = 'double',
-        width = terminal_width,
-        height = terminal_height,
-      },
-    }
-  end
-
-  lazygit_terminal:toggle()
+  require('config.lazygit').toggle()
 end
 
 return {

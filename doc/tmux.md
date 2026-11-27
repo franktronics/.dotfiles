@@ -111,6 +111,9 @@ tmux enables extended keys for Ghostty, so modified keys like `Ctrl+Enter` are p
 | `C-a z` | Zoom current pane |
 | `C-a x` | Kill current pane |
 
+tmux forwards terminal focus events. Neovim uses them to detect when a pane
+regains focus, for example to reload a file changed by another tool.
+
 ## Resize Panes
 
 | Key | Action |

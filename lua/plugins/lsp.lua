@@ -43,6 +43,15 @@ return {
         end,
       })
 
+      -- Pyright does not auto-detect project venvs: without an explicit
+      -- interpreter it falls back to the system python and reports project
+      -- imports as unresolved. Search upward from the project root instead.
+      local function find_venv_python(root)
+        if not root then return nil end
+        local candidates = vim.fs.find({ '.venv/bin/python', 'venv/bin/python' }, { upward = true, path = root })
+        return candidates[1]
+      end
+
       local servers = {
         bashls = {},
         clangd = {},
@@ -72,7 +81,14 @@ return {
           settings = { Lua = { format = { enable = false } } },
         },
         marksman = {},
-        pyright = {},
+        pyright = {
+          -- Mutate settings in place: the client snapshots `config.settings`
+          -- before before_init runs, so replacing the table would not reach it.
+          before_init = function(_, config)
+            local python = find_venv_python(config.root_dir)
+            if python then config.settings.python = vim.tbl_deep_extend('force', config.settings.python or {}, { pythonPath = python }) end
+          end,
+        },
         tailwindcss = {},
         terraformls = {},
         vtsls = {},
