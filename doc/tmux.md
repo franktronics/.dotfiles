@@ -123,6 +123,10 @@ regains focus, for example to reload a file changed by another tool.
 | `C-a K` | Resize up |
 | `C-a L` | Resize right |
 
+## Clipboard over SSH
+
+Applications inside tmux can use OSC 52 to copy to the outer terminal clipboard, including over SSH. The terminal must support clipboard writes.
+
 ## Copy Mode
 
 Copy mode lets you navigate terminal output with vi-like keys.

@@ -22,6 +22,10 @@ Pairs are inserted automatically in insert mode.
 
 HTML, JSX, and TSX tags are also closed automatically when Tree-sitter can identify the syntax.
 
+## Clipboard over SSH
+
+When Neovim runs over SSH, yanks use OSC 52 to copy to the local terminal's clipboard. The terminal and any tmux sessions must allow OSC 52. Paste using the terminal's paste shortcut.
+
 ## Buffers
 
 A buffer is an open file.
