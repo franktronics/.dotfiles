@@ -160,6 +160,15 @@ hidden; the server keeps running and is reused for later previews, so on quit Ne
 immediately or returns the port to the system. A server can also be stopped early with `<leader>ms`
 or `:MarkdownPreviewStop`.
 
+## LSP Servers And Tools
+
+Language servers, formatters, and linters are installed by Mason, outside this
+repository. Missing ones are installed automatically when Neovim starts, based on
+the `servers` table and the tool list in `lua/plugins/lsp.lua`.
+
+A package installed by hand from `:Mason` stays local to that machine. Add it to
+`lua/plugins/lsp.lua` to get it everywhere. Mason package versions are not locked.
+
 ## LSP Navigation
 
 C and C++ use clangd for language server features. Project-aware diagnostics and

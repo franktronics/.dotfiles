@@ -96,7 +96,11 @@ return {
       }
 
       require('mason').setup {}
-      require('mason-tool-installer').setup { ensure_installed = { 'lua_ls', 'stylua', 'clangd', 'clang-format' } }
+      -- Mason installs live outside this repository, so everything the config
+      -- relies on must be listed here to be installed on every machine.
+      local ensure_installed = vim.tbl_keys(servers)
+      vim.list_extend(ensure_installed, { 'clang-format', 'prettier', 'shellcheck', 'shfmt', 'stylua' })
+      require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
       local capabilities = require('blink.cmp').get_lsp_capabilities()
 
