@@ -10,11 +10,6 @@ vim.keymap.set('n', '<leader>bd', function()
 end, { desc = '[B]uffer [D]elete' })
 vim.keymap.set('n', '<leader>bo', '<cmd>%bdelete|edit#|bdelete#<CR>', { desc = '[B]uffer delete [O]thers' })
 
-vim.keymap.set('n', '<C-h>', '<C-w><C-h>', { desc = 'Move focus to the left window' })
-vim.keymap.set('n', '<C-l>', '<C-w><C-l>', { desc = 'Move focus to the right window' })
-vim.keymap.set('n', '<C-j>', '<C-w><C-j>', { desc = 'Move focus to the lower window' })
-vim.keymap.set('n', '<C-k>', '<C-w><C-k>', { desc = 'Move focus to the upper window' })
-
 -- Split and show the alternate buffer in the original pane.
 -- With splitright/splitbelow, the new split receives focus and keeps the current buffer.
 -- The original pane switches to the previously active buffer.

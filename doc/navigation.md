@@ -1,6 +1,6 @@
 # Navigation Guide
 
-This setup has one navigation rule: use `cmd-*` outside the terminal and `Ctrl-h/j/k/l` inside the terminal.
+This setup has one navigation rule: use `cmd-h/j/k/l` (macOS) or `Super-h/j/k/l` (Omarchy) to move everywhere; `Ctrl-h/j/k/l` also works inside the terminal.
 
 | Layer | Scope | Main keys |
 | --- | --- | --- |
@@ -30,6 +30,18 @@ This setup has one navigation rule: use `cmd-*` outside the terminal and `Ctrl-h
 | `<leader>e` | Toggle file explorer |
 | `I` in Neo-tree | Open a file for inspection without keeping it as a buffer |
 | `<leader>tt` | Toggle floating terminal |
+
+## One Key Across Machines
+
+`Super-h/j/k/l` on Omarchy and `cmd-h/j/k/l` on macOS move through Neovim splits, tmux panes, then windows of the machine in front of you, locally and over SSH.
+
+1. tmux (and Neovim outside tmux) marks the window title with `[nav]`.
+2. The window manager sends `Ctrl-h/j/k/l` to a marked terminal and moves window focus otherwise. Omarchy uses `omarchy/navigation.lua`; AeroSpace uses `scripts/aerospace-nav.sh` (Ghostty 1.3+ AppleScript).
+3. At an edge, `scripts/nav.sh` moves window focus. Over SSH it calls back the client machine.
+
+Requirements for SSH: this repository on both machines, and key-based SSH in both directions with the `mac` and `tour` aliases (see `HOSTS` in `scripts/nav.sh`). Clients without a matching alias keep tmux wrap-around. Start `ssh` directly from Ghostty; nested tmux is not supported.
+
+If a terminal program blocks the keys, use `Super-arrows` on Omarchy or the mouse on macOS.
 
 ## Recommended Workflow
 

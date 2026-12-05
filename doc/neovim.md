@@ -202,7 +202,6 @@ Completion is provided by blink.cmp.
 | `Ctrl-n` / `Ctrl-p` | Select next / previous item |
 | `Enter` | Accept selected completion |
 | `Ctrl-e` | Hide completion menu |
-| `Ctrl-k` | Toggle signature help |
 
 Completion sources include LSP, paths, snippets, and current buffer words.
 

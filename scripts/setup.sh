@@ -18,6 +18,21 @@ log() {
   printf '%s\n' "$1"
 }
 
+is_macos() {
+  [[ "$(uname)" == Darwin ]]
+}
+
+# Load the repository's Hyprland navigation from the Omarchy bindings
+install_omarchy() {
+  local bindings="$HOME/.config/hypr/bindings.lua"
+  is_macos && return
+  [[ -f "$bindings" ]] || return 0
+  if ! grep -q 'nvim/omarchy/navigation.lua' "$bindings"; then
+    printf '\ndofile(os.getenv("HOME") .. "/.config/nvim/omarchy/navigation.lua")\n' >>"$bindings"
+    log "Added navigation to: $bindings (remove other SUPER+H/J/K/L bindings there)"
+  fi
+}
+
 backup_file() {
   local file="$1"
   if [[ -e "$file" ]]; then
@@ -32,6 +47,14 @@ backup_file() {
 copy_file() {
   local source="$1"
   local target="$2"
+  if ! is_macos && [[ "$source" == "$AEROSPACE_SOURCE" || "$source" == "$GHOSTTY_SOURCE" || "$target" == "$AEROSPACE_SOURCE" || "$target" == "$GHOSTTY_SOURCE" ]]; then
+    log "Skipped (macOS only): $source"
+    return
+  fi
+  if [[ "$source" -ef "$target" ]]; then
+    log "Already linked: $target"
+    return
+  fi
   mkdir -p "$(dirname "$target")"
   cp "$source" "$target"
   log "Copied: $source -> $target"
@@ -83,6 +106,7 @@ install_configs() {
   copy_file "$AEROSPACE_SOURCE" "$AEROSPACE_TARGET"
   copy_file "$GHOSTTY_SOURCE" "$GHOSTTY_TARGET"
   install_tmux_plugins
+  install_omarchy
   reload_services
   log "Install completed."
 }
@@ -93,6 +117,7 @@ update_configs() {
   copy_file "$AEROSPACE_SOURCE" "$AEROSPACE_TARGET"
   copy_file "$GHOSTTY_SOURCE" "$GHOSTTY_TARGET"
   install_tmux_plugins
+  install_omarchy
   reload_services
   log "Update completed."
 }

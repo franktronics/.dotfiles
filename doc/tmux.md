@@ -139,6 +139,7 @@ Copy mode lets you navigate terminal output with vi-like keys.
 | `?` | Search backward |
 | `v` | Start selection |
 | `y` | Copy selection |
+| `cmd-c` / `Super-c` | Copy selection (also after a mouse drag), including over SSH |
 | `C-a ]` | Paste copied text |
 
 ## Useful Examples

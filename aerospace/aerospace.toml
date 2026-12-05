@@ -26,10 +26,10 @@ automatically-unhide-macos-hidden-apps = false
     cmd-backslash = 'layout tiles horizontal vertical'
     cmd-quote = 'layout accordion horizontal vertical'
 
-    cmd-h = 'focus left'
-    cmd-j = 'focus down'
-    cmd-k = 'focus up'
-    cmd-l = 'focus right'
+    cmd-h = 'exec-and-forget ~/.config/nvim/scripts/aerospace-nav.sh h'
+    cmd-j = 'exec-and-forget ~/.config/nvim/scripts/aerospace-nav.sh j'
+    cmd-k = 'exec-and-forget ~/.config/nvim/scripts/aerospace-nav.sh k'
+    cmd-l = 'exec-and-forget ~/.config/nvim/scripts/aerospace-nav.sh l'
 
     cmd-shift-h = 'move left'
     cmd-shift-j = 'move down'

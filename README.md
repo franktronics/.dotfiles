@@ -162,7 +162,7 @@ Pane navigation:
 | `C-k` | Move up    |
 | `C-l` | Move right |
 
-The same `C-h/j/k/l` keys move between tmux panes and Neovim splits through `vim-tmux-navigator`.
+The same `C-h/j/k/l` keys move between tmux panes and Neovim splits through `vim-tmux-navigator` bindings in tmux and `lua/config/navigation.lua` in Neovim. For `cmd`/`Super` navigation across machines, see [doc/navigation.md](doc/navigation.md#one-key-across-machines).
 
 Copy mode uses vi keys:
 

@@ -6,5 +6,6 @@ end
 
 require 'config.options'
 require 'config.keymaps'
+require 'config.navigation'
 require 'config.autocmds'
 require 'config.lazy'

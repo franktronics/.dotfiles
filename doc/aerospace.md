@@ -13,6 +13,8 @@ Ghostty is not floating by default. It is managed as a normal tiled window.
 | `cmd-k` | Focus upper window |
 | `cmd-l` | Focus right window |
 
+In a Ghostty window running tmux, these keys first move between panes and splits. See [navigation.md](navigation.md#one-key-across-machines).
+
 ## Move Windows
 
 | Key | Action |
