@@ -179,6 +179,10 @@ Python uses pyright. The interpreter is resolved from the nearest `.venv` or
 resolve without manual configuration. Projects without a venv fall back to
 pyright's default interpreter resolution.
 
+Ruff runs alongside pyright and provides lint diagnostics and code actions (`gra`)
+such as organizing imports and fixing violations. It reads the project's Ruff
+configuration.
+
 | Key | Action |
 | --- | --- |
 | `gd` | Go to definition |
@@ -253,6 +257,7 @@ C and C++ formatting uses clang-format.
 | JavaScript, TypeScript, JSON, HTML, CSS, YAML | prettier |
 | Shell | shfmt |
 | C, C++ | clang-format |
+| Python | ruff format |
 
 Use `<leader>f` to format the current buffer manually.
 

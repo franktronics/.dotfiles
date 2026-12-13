@@ -89,6 +89,7 @@ return {
             if python then config.settings.python = vim.tbl_deep_extend('force', config.settings.python or {}, { pythonPath = python }) end
           end,
         },
+        ruff = {},
         tailwindcss = {},
         terraformls = {},
         vtsls = {},
