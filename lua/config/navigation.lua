@@ -1,4 +1,4 @@
--- Ctrl-h/j/k/l moves between splits, then tmux panes, then Hyprland windows.
+-- Ctrl-Alt-h/j/k/l moves between splits, then tmux panes, then Hyprland windows.
 -- On Hyprland, SUPER-h/j/k/l is translated into these keys.
 local script = vim.fn.stdpath 'config' .. '/scripts/nav.sh'
 local directions = { h = 'l', j = 'd', k = 'u', l = 'r' }
@@ -25,7 +25,7 @@ local function navigate(key)
 end
 
 for key in pairs(directions) do
-  vim.keymap.set({ 'n', 'x', 'i', 't' }, '<C-' .. key .. '>', function() navigate(key) end, { desc = 'Navigate ' .. key })
+  vim.keymap.set({ 'n', 'x', 'i', 't' }, '<C-M-' .. key .. '>', function() navigate(key) end, { desc = 'Navigate ' .. key })
 end
 
 -- Let Hyprland recognise this window. Inside tmux, tmux sets the title instead.

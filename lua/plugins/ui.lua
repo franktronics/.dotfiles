@@ -15,9 +15,7 @@ return {
         local gitsigns = require 'gitsigns'
         local git_blame = require 'utils.git_blame'
 
-        local function map(mode, lhs, rhs, desc)
-          vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc })
-        end
+        local function map(mode, lhs, rhs, desc) vim.keymap.set(mode, lhs, rhs, { buffer = bufnr, desc = desc }) end
 
         map('n', ']h', gitsigns.next_hunk, 'Next Git hunk')
         map('n', '[h', gitsigns.prev_hunk, 'Previous Git hunk')
@@ -75,7 +73,9 @@ return {
     name = 'github-theme',
     lazy = false,
     priority = 1000,
-    opts = {},
+    opts = {
+      options = { transparent = true },
+    },
     config = function(_, opts)
       require('github-theme').setup(opts)
       vim.cmd.colorscheme 'github_dark_default'
@@ -164,5 +164,4 @@ return {
       },
     },
   },
-
 }

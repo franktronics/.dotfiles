@@ -1,6 +1,6 @@
 -- Loaded by ~/.config/hypr/bindings.lua
 -- In a terminal running tmux or nvim (title marked "[nav]"), SUPER + H/J/K/L is sent
--- as CTRL + H/J/K/L. They hand focus back to Hyprland when at their own edge
+-- as CTRL + ALT + H/J/K/L. They hand focus back to Hyprland when at their own edge
 -- (see ~/.config/nvim/scripts/nav.sh).
 local function forwards_navigation()
 	local window = hl.get_active_window()
@@ -25,9 +25,9 @@ local function navigate(key, direction)
 		end
 
 		-- Same down/up split as Omarchy's universal clipboard, to avoid stuck keys
-		hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = key, state = "down" }))
+		hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL ALT", key = key, state = "down" }))
 		hl.timer(function()
-			hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL", key = key, state = "up" }))
+			hl.dispatch(hl.dsp.send_key_state({ mods = "CTRL ALT", key = key, state = "up" }))
 		end, { timeout = 50, type = "oneshot" })
 	end
 end
